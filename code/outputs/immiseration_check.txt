@@ -1,0 +1,41 @@
+Illustration in floating point and decimal arithmetic; not a proof.
+==============================================================================
+Parameter set A: beta=0.9 chi=1 phi=1 G=0.5 A_0=1
+  step 1 (floating point, grid of 201 values of x_0): largest W = 8.929919 at grid point 84,
+         x_0 = 3.381400, c_0 = 3.603925, mu = -0.484766; grid end points are 0 and 200
+  step 2 (decimal arithmetic, 202 digits, 665 bisection steps): mu = -0.4847662938,
+         path shot to t = 3548, reported to t = 3000; x_t stays in (chi, x*] on it
+         kappa = 1.500000, M = 15.000000, x* = 14.500000, H = 15.000000
+         limit of t c_t:  L = (1+chi)(chi+beta M)/(phi chi) = 29.000000
+         limit of 1+r_t:  M/(chi+beta M) = 1.0344827586;  formula of the paper = 1.0344827586
+         t        c_t          t c_t      t c_t / L    c_{t+1}/c_t    1+r_{t+1}       x_t
+         1  2.466185e+00     2.46618    0.085041     0.78904466   0.68662931    4.61218
+        10  9.195939e-01     9.19594    0.317101     0.94891495   0.93090161    8.54082
+       100  1.999849e-01    19.99849    0.689603     0.99226219   1.01653135   12.82258
+       300  8.039598e-02    24.11879    0.831683     0.99709481   1.02758088   13.79642
+      1000  2.684834e-02    26.84834    0.925805     0.99905954   1.03222468   14.26060
+      3000  9.357827e-03    28.07348    0.968051     0.99967554   1.03370103   14.41605
+  step 3: largest residuals for t <= 3000: date-0 budget 0.0E-199, budget 5.1E-201, Euler 1.8E-201, government budget 4.7E-201
+  step 4: 32 two-date exchanges (both signs, two sizes): largest change in W = -7.809e-09 (all negative)
+  time: 33.9 s
+==============================================================================
+Parameter set B: beta=0.96 chi=0.05 phi=1 G=0.2 A_0=1
+  step 1 (floating point, grid of 201 values of x_0): largest W = -24.583710 at grid point 48,
+         x_0 = 1.225040, c_0 = 1.171255, mu = -0.043663; grid end points are 0 and 200
+  step 2 (decimal arithmetic, 118 digits, 386 bisection steps): mu = -0.0436625928,
+         path shot to t = 4411, reported to t = 3000; x_t stays in (chi, x*] on it
+         kappa = 0.850000, M = 21.250000, x* = 20.450000, H = 21.250000
+         limit of t c_t:  L = (1+chi)(chi+beta M)/(phi chi) = 429.450000
+         limit of 1+r_t:  M/(chi+beta M) = 1.0391198044;  formula of the paper = 1.0391198044
+         t        c_t          t c_t      t c_t / L    c_{t+1}/c_t    1+r_{t+1}       x_t
+         1  1.052999e+00     1.05300    0.002452     0.96716559   0.97335904    1.47700
+        10  8.702731e-01     8.70273    0.020265     0.98664722   1.01097589    3.06215
+       100  5.338912e-01    53.38912    0.124320     0.99699577   1.03238268    8.43711
+       300  3.593742e-01   107.81227    0.251047     0.99858835   1.03589987   12.10563
+      1000  1.956632e-01   195.66319    0.455613     0.99941143   1.03776348   15.82106
+      3000  9.417913e-02   282.53738    0.657905     0.99975369   1.03854962   18.20345
+  step 3: largest residuals for t <= 3000: date-0 budget 0.0E-116, budget 6.3E-117, Euler 1.9E-117, government budget 6.1E-117
+  step 4: 32 two-date exchanges (both signs, two sizes): largest change in W = -7.239e-09 (all negative)
+  time: 18.2 s
+==============================================================================
+DONE

@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+% immiseration_note.tex -- "Immiseration at Rate 1/t in a Bonds-in-Utility Economy".
+% pdflatex only, three passes.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Immiseration at Rate 1/t in a Bonds-in-Utility Economy},pdfauthor={Tohid Atashbar}]{hyperref}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cK}{\mathcal{K}}
+
+\title{Immiseration at Rate $1/t$ in a Bonds-in-Utility Economy\\[0.7ex]
+\large A derivation for the example of Auclert, Cai, Rognlie and Straub}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Auclert, Cai, Rognlie and Straub (2024) give a tractable example of optimal long-run immiseration: a representative household with bonds in the utility function, for which the optimal steady-state labor tax tends to 100 percent as the planner's discount factor falls to the household's. We solve the Ramsey problem of this example at equal discount factors, with linear labor disutility and a fixed date-0 return. A Ramsey optimum exists whenever a competitive equilibrium exists. At every optimum, consumption and the after-tax wage fall to zero like $1/t$, not exponentially: $t\,c_t$ tends to $(1+\chi)(\chi+\beta M)/(\phi\chi)$ with $M=(1+\chi-\phi G)/(1-\beta)$, and the interest rate tends to the immiseration interest rate of that paper.
+\end{abstract}
+
+\noindent\textbf{Keywords:} optimal fiscal policy; Ramsey problem; immiseration; bonds in utility; labor income tax; government debt.
+
+\noindent\textbf{JEL codes:} E62, H21, H63.
+
+\section{Introduction}
+
+Auclert, Cai, Rognlie and Straub~\cite{acrs} study the long run of Ramsey plans in heterogeneous-agent economies. Their Section~8.2 applies their method to a tractable household with bonds in the utility function (BU). From the steady-state optimality condition, their equation (52), they conclude that the optimal labor tax approaches 1 as the social discount factor $\delta$ falls to the household's discount factor $\beta$, and they present this as a closed-form example of how immiseration can happen in tractable models. Their analysis is about steady states and takes $\delta$ above $\beta$.
+
+This note works out the Ramsey problem of that example at $\delta=\beta$ directly, for linear labor disutility ($\nu=0$) and a fixed date-0 return. Proposition~\ref{prop:main} says that a Ramsey optimum exists whenever a competitive equilibrium exists; that at every optimum consumption is given by an explicit formula; and that consumption and the after-tax wage decay like $1/t$, with the leading constant in closed form, while the interest rate converges to the immiseration interest rate $r^{im}$ of \cite{acrs}. So the immiseration that Auclert et al.~\cite{acrs} point to in this example is confirmed from the full dynamic problem; what is added is its rate, which is harmonic and not exponential.
+
+The mechanism is this. More consumption at date $t$ requires the household to hold less wealth relative to consumption at every earlier date, at a welfare cost per date that does not shrink, because the discount factors cancel. The marginal cost of $c_t$ therefore grows linearly in $t$, and $c_t$ falls like $1/t$.
+
+Chien and Wen~\cite{cw} show for Aiyagari-type economies with risk aversion at least one that the only possible Ramsey steady state has consumption tending to zero; Le Grand and Ragot~\cite{lgr} study a Woodford-type economy in which the labor tax stays below 1. Neither treats the BU household. We did not find the $1/t$ rate in \cite{acrs} or in these two works.
+
+\section{The model}\label{sec:model}
+
+The model is that of Section~8.2 of \cite{acrs} (draft of September 2024; equation numbers below are theirs), with their production and government sector (their Section~2.2) and their notion of competitive equilibrium (their Definition~2). A representative household has preferences $\sum_{t\ge0}\beta^t u(c_t,n_t,a_t)$ with $u(c,n,a)=\log c-\phi\,n^{1+\nu}/(1+\nu)+\chi\log a$ (51) and budget constraint $c_t+a_t=(1+r_t)a_{t-1}+w_tn_t$ (50). Output is $Y_t=N_t$ (12), so the pre-tax wage is 1 and the after-tax wage is $w_t=1-\tau_t$ (13). The government finances spending $G>0$ with the labor tax and debt: $G+(1+r_t)B_{t-1}=B_t+\tau_tN_t$ (14). Markets clear: $a_t=B_t$ and $c_t+G=n_t$. The planner maximizes $\sum_t\delta^tu(c_t,n_t,a_t)$ over competitive equilibria.
+
+\paragraph{The case treated.} We take $\nu=0$ and $\delta=\beta\in(0,1)$, with $\chi>0$, $\phi>0$, $G>0$ and $\kappa:=1+\chi-\phi G>0$. Auclert et al.~\cite{acrs} require $\phi G<1$, which implies $\kappa>0$. The date-0 return $r_0>-1$ and initial assets $a_{-1}=B_{-1}>0$ are given; footnote~5 of \cite{acrs} lets the planner choose $r_0$ and states that this has no bearing on their results, which go through if it is ruled out. We use the symbols of \cite{acrs} for $c_t,n_t,a_t,B_t,r_t,w_t,\tau_t,G,\beta,\delta,\chi,\phi,\nu$ and $r^{im}$, and we add
+\[
+ R_t:=1+r_t,\quad A_0:=R_0a_{-1}>0,\quad M:=\frac{\kappa}{1-\beta},\quad H:=\kappa+\beta M,\quad x^*:=\chi+\beta M,\quad x_t:=\frac{a_t}{c_t},
+\]
+and, for a sequence $c=(c_t)_{t\ge0}$, the discounted sum of later consumption $P_t(c):=\phi\sum_{s\ge1}\beta^{s-1}c_{t+s}\in[0,\infty]$.
+
+\paragraph{Equilibrium.} A household plan is a sequence $(c_t,n_t,a_t)_{t\ge0}$ with $c_t>0$, $n_t\ge0$, $a_t>0$ that satisfies every budget constraint. An \emph{equilibrium} consists of sequences $(c_t,n_t,a_t,w_t,\tau_t,B_t)_{t\ge0}$ and $(R_t)_{t\ge1}$ such that: (i) $R_t>0$ for $t\ge1$ and $w_t>0$ for $t\ge0$; (ii) the household plan has a finite utility $U=\lim_T\sum_{t\le T}\beta^tu_t$, and no household plan has partial sums of utility with a larger upper limit; (iii) the government budget holds; (iv) $B_t=a_t$; (v) $c_t+G=n_t$; and $w_t=1-\tau_t$. Conditions (iii) to (v) are those of \cite{acrs}. The requirements $r_t>-1$ and finite utility in (i) and (ii) are our conventions; the tax $\tau_t$ may have either sign. A \emph{Ramsey optimum} is an equilibrium whose utility $U$ is the largest among all equilibria.
+
+\section{The result}
+
+\begin{proposition}\label{prop:main}
+Let $\nu=0$, $\delta=\beta\in(0,1)$, $\chi>0$, $\phi>0$, $G>0$ with $\kappa=1+\chi-\phi G>0$, and let $r_0>-1$ and $a_{-1}>0$ be given.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] An equilibrium exists if and only if
+\begin{equation}\label{eq:F}
+ H>2\sqrt{\phi A_0}. \tag{F}
+\end{equation}
+\end{enumerate}
+Assume \eqref{eq:F}. Then:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(b)] A Ramsey optimum exists.
+\item[(c)] At every Ramsey optimum there is a constant $\mu$ with $D_1:=1+\mu+\chi/x_0>0$ such that, for all $t\ge1$,
+\begin{equation}\label{eq:formula}
+ c_t=\frac{1+\chi}{\phi\,(1+\mu+\chi S_t)},\qquad S_t:=\sum_{s=0}^{t-1}\frac{1}{x_s}=\sum_{s=0}^{t-1}\frac{c_s}{a_s},
+\end{equation}
+and
+\begin{equation}\label{eq:bounds}
+ \frac{1+\chi}{\phi\max\{D_1,1\}}\cdot\frac1t\ \le\ c_t\ \le\ \frac{1+\chi}{\phi\min\{D_1,\chi/x^*\}}\cdot\frac1t .
+\end{equation}
+\item[(d)] At every Ramsey optimum, as $t\to\infty$,
+\begin{gather*}
+ t\,c_t\to L:=\frac{(1+\chi)(\chi+\beta M)}{\phi\chi},\qquad t\,(1-\tau_t)=t\,w_t\to\phi L,\qquad t\,a_t\to x^*L,\qquad n_t\to G,\\
+ \frac{c_{t+1}}{c_t}\to1,\qquad 1+r_t\to\frac{M}{\chi+\beta M}=\frac1\beta\cdot\frac{1+\chi-\phi G}{1+\beta^{-1}\chi-\phi G}=1+r^{im}.
+\end{gather*}
+\end{enumerate}
+\end{proposition}
+
+So $\tau_t\to1$ and consumption, the after-tax wage and debt all vanish at the harmonic rate $1/t$, while labor falls to the level that just produces $G$. For every $\gamma<1$, $w_t/\gamma^t\to\infty$.
+
+\section{Proof}\label{sec:proof}
+
+Throughout, $f(c):=(1+\chi)\log c-\phi c$, which is increasing on $(0,(1+\chi)/\phi)$ with maximum $K_f:=(1+\chi)\log((1+\chi)/\phi)-(1+\chi)$, and
+\[
+ W(c):=\sum_{t\ge0}\beta^t\bigl[f(c_t)+\chi\log x_t(c)\bigr],\qquad x_t(c):=\chi+\beta\bigl(M-P_t(c)\bigr).
+\]
+Note that $(1-\beta)M=\kappa$, that $H-\beta M=\kappa$, that $x^*=(\chi+\beta(1-\phi G))/(1-\beta)$, and that $P_t=\phi c_{t+1}+\beta P_{t+1}$.
+
+\subsection{Reduction to consumption paths}
+
+Let $\cC$ be the set of sequences $c=(c_t)_{t\ge0}$ such that (a) $c_t>0$ and $P_t(c)<M$ for all $t$; (b) $A_0/c_0+\phi c_0=H-\beta P_0(c)$; (c) $W(c)>-\infty$.
+
+\begin{lemma}[Reduction]\label{lem:red}
+The map that sends an equilibrium to its consumption sequence is a bijection from the set of equilibria onto $\cC$. For $c\in\cC$ the equilibrium is
+\begin{equation}\label{eq:eq}
+ n_t=c_t+G,\quad w_t=\phi c_t,\quad \tau_t=1-\phi c_t,\quad a_t=B_t=x_t(c)\,c_t,\quad R_{t+1}=\frac{(x_t-\chi)\,c_{t+1}}{\beta\,x_t\,c_t},
+\end{equation}
+and its utility is $U=W(c)-\phi G/(1-\beta)$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1: first-order conditions.} Take an equilibrium. Since $n_t=c_t+G>0$, the household can move $n_t$ by a small amount of either sign and $c_t$ by $w_t$ times that amount; optimality gives $w_t/c_t=\phi$. It can also move $a_t$ by a small amount $\varepsilon$ of either sign, $c_t$ by $-\varepsilon$ and $c_{t+1}$ by $R_{t+1}\varepsilon$; optimality gives the Euler equation
+\begin{equation}\label{eq:euler}
+ \frac1{c_t}=\frac{\chi}{a_t}+\frac{\beta R_{t+1}}{c_{t+1}} .
+\end{equation}
+
+\emph{Step 2: a recursion.} Put $x_t:=a_t/c_t$. Multiplying \eqref{eq:euler} by $a_t$ gives $R_{t+1}a_t/c_{t+1}=(x_t-\chi)/\beta$, which is the formula for $R_{t+1}$ in \eqref{eq:eq}; hence $R_{t+1}>0$ if and only if $x_t>\chi$. Dividing the budget of date $t+1$ by $c_{t+1}$ and using $w_{t+1}=\phi c_{t+1}$ and $n_{t+1}=c_{t+1}+G$ gives
+\begin{equation}\label{eq:R}
+ x_{t+1}=\frac{x_t-\chi}{\beta}+\phi c_{t+1}+\phi G-1 .
+\end{equation}
+The number $x^*$ is the fixed point of \eqref{eq:R} with $c_{t+1}=0$, so \eqref{eq:R} reads $x_{t+1}-x^*=(x_t-x^*)/\beta+\phi c_{t+1}$.
+
+\emph{Step 3: $x_t\le x^*$ for all $t$.} Suppose $x_T>x^*$ for some $T$. Then $x_{T+n}-x^*>\beta^{-n}(x_T-x^*)$ for $n\ge1$, so $\beta^nx_{T+n}>x_T-x^*>0$ for all $n\ge0$ and $\sum_n1/x_{T+n}<\infty$. Let $q_0:=1$, $q_n:=R_{T+1}\cdots R_{T+n}>0$, and consider the plan that consumes $\varepsilon>0$ more at date $T$ and holds $a_{T+n}-\varepsilon q_n$ at every date $T+n$, $n\ge0$, with everything else unchanged. It satisfies every budget: at date $T$ the sum $c_T+a_T$ is unchanged, and at date $T+n$ both sides fall by $\varepsilon q_n=R_{T+n}\varepsilon q_{n-1}$. Put $D_n:=\beta^nq_n/c_{T+n}$. Multiplying \eqref{eq:euler} at date $T+n$ by $\beta^nq_n$ gives $D_n-D_{n+1}=\beta^nq_n\chi/a_{T+n}$, so $D_{n+1}/D_n=1-\chi/x_{T+n}\in(0,1)$ (recall $x_{T+n}>\chi$ because $R_{T+n+1}>0$). Hence $D_n\le D_0=1/c_T$ and $a_{T+n}/q_n=x_{T+n}\beta^n/D_n\ge c_T(x_T-x^*)=:\bar\varepsilon>0$, so the new plan has positive wealth for $\varepsilon<\bar\varepsilon$. Its utility exceeds the old one by $\Gamma(\varepsilon)=\log(1+\varepsilon/c_T)+\sum_{n\ge0}\beta^n\chi\log(1-\varepsilon q_n/a_{T+n})$. For $\varepsilon\le\bar\varepsilon/2$ the derivative of the $n$-th term of the sum is at most $2\beta^n\chi q_n/a_{T+n}=2\chi D_n/x_{T+n}\le2\chi D_0/x_{T+n}$ in absolute value, which is summable. So $\Gamma$ is differentiable at 0 from the right with
+\[
+ \Gamma'(0)=D_0-\sum_{n\ge0}(D_n-D_{n+1})=\lim_{N\to\infty}D_N=\frac1{c_T}\prod_{n\ge0}\Bigl(1-\frac{\chi}{x_{T+n}}\Bigr)>0,
+\]
+the product being positive because its factors lie in $(0,1)$ and $\sum_n1/x_{T+n}<\infty$. Since $\Gamma(0)=0$, the new plan is strictly better for small $\varepsilon$, which contradicts (ii). This is the transversality condition of the household, obtained here as a necessary condition.
+
+\emph{Step 4: the forward solution.} Solving \eqref{eq:R} for $x_t$ and iterating $n$ times gives $x_t=\sum_{s=0}^{n-1}\beta^s(\chi+\beta(1-\phi G))-\phi\sum_{s=1}^{n}\beta^sc_{t+s}+\beta^nx_{t+n}$. By Step 3, $0<\beta^nx_{t+n}\le\beta^nx^*\to0$. Letting $n\to\infty$ gives $P_t<\infty$ and $x_t=x^*-\beta P_t=\chi+\beta(M-P_t)$, that is, $x_t=x_t(c)$. Then $x_t>\chi$ is $P_t<M$, which with $c_t>0$ is (a).
+
+\emph{Step 5: date 0 and utility.} The date-0 budget is $c_0+a_0=A_0+\phi c_0(c_0+G)$. Dividing by $c_0$ and inserting $x_0=\chi+\beta(M-P_0)$ gives (b). Period utility is $\log c_t-\phi(c_t+G)+\chi\log(x_tc_t)=f(c_t)+\chi\log x_t-\phi G$, so $U=W(c)-\phi G/(1-\beta)$, and finite utility is (c); the series for $W$ has terms bounded above by $\beta^t(K_f+\chi\log x^*)$, so it has a limit in $[-\infty,\infty)$. This shows that the consumption sequence of an equilibrium lies in $\cC$ and that the equilibrium is given by \eqref{eq:eq}; in particular the map is one-to-one.
+
+\emph{Step 6: converse.} Let $c\in\cC$ and define the other variables by \eqref{eq:eq}. Then $\chi<x_t\le x^*$, so $R_{t+1}>0$, $w_t>0$ and $a_t>0$. The recursion \eqref{eq:R} holds, because $P_t=\phi c_{t+1}+\beta P_{t+1}$ and $(1-\beta)M=\kappa$; with the formula for $R_{t+1}$ it gives the budget of every date $t+1$, and (b) gives the budget of date 0. The government budget follows from the household budget, $n_t=c_t+G$ and $w_t=1-\tau_t$. It remains to show that the plan is optimal for the household. Write $\lambda_t:=1/c_t$; then $\lambda_tw_t=\phi$ and $\lambda_t-\chi/a_t=\beta R_{t+1}\lambda_{t+1}$ by construction. Take any household plan $(c'_t,n'_t,a'_t)$ and write $\Delta$ for differences from the candidate. By concavity of $u$, the difference of the partial sums of utility up to date $T$ is at most
+\[
+ \sum_{t\le T}\beta^t\Bigl[\lambda_t\Delta c_t-\phi\Delta n_t+\frac{\chi}{a_t}\Delta a_t\Bigr]
+ =\sum_{t\le T}\beta^t\Bigl[\lambda_tR_t\Delta a_{t-1}-\Bigl(\lambda_t-\frac{\chi}{a_t}\Bigr)\Delta a_t\Bigr]
+ =-\beta^T\Bigl(\lambda_T-\frac{\chi}{a_T}\Bigr)\Delta a_T,
+\]
+where the first equality uses the budgets, $\Delta c_t=R_t\Delta a_{t-1}-\Delta a_t+w_t\Delta n_t$ with $\Delta a_{-1}=0$, and the second is a telescoping sum. Since $a'_T>0$, we have $-\Delta a_T<a_T$, and $\lambda_T-\chi/a_T=(1-\chi/x_T)/c_T>0$. So the difference is below $\beta^T(x_T-\chi)\le\beta^Tx^*\to0$. Hence no plan has partial sums with an upper limit above $U$, and $U$ is finite by (c).
+\end{proof}
+
+\begin{lemma}[Feasibility]\label{lem:feas}
+$\cC\neq\emptyset$ if and only if \eqref{eq:F} holds.
+\end{lemma}
+\begin{proof}
+If $c\in\cC$, then $2\sqrt{\phi A_0}\le A_0/c_0+\phi c_0=H-\beta P_0<H$, because $P_0>0$. Conversely, assume \eqref{eq:F}. Pick $p$ with $0<p<\min\{M,(H-2\sqrt{\phi A_0})/\beta\}$, pick $c_0$ with $A_0/c_0+\phi c_0=H-\beta p$, pick $\theta\in(0,1)$ and set $c_t:=p(1-\beta\theta)\theta^{t-1}/\phi$ for $t\ge1$. Then $P_t=p\theta^t<M$ for all $t$, (b) holds, and $W>-\infty$ because $x_t\ge\chi$ and $\sum_t\beta^tt<\infty$.
+\end{proof}
+
+By Lemma~\ref{lem:red}, part (a) of Proposition~\ref{prop:main} is Lemma~\ref{lem:feas}, and the Ramsey problem is to maximize $W$ over $\cC$. The set $\cC$ is not convex, because of (b), and the proof never treats it as convex.
+
+\subsection{A maximizer over the closure}
+
+Assume \eqref{eq:F} from now on, and let $c_-<c_+$ be the two roots of $A_0/c+\phi c=H$. Let
+\[
+ \cK:=\bigl\{c\in[0,\infty)^{\mathbb N}:\ c_0\in[c_-,c_+],\ P_t(c)\le M\ \text{for all }t,\ A_0/c_0+\phi c_0=H-\beta P_0(c)\bigr\},
+\]
+with $W$ defined on $\cK$ by the same formula, with values in $[-\infty,\infty)$. Then $\cC\subseteq\cK$: for $c\in\cC$, $A_0/c_0+\phi c_0<H$ puts $c_0$ between the roots. The set $\cK$ also contains paths with some $c_t=0$, with $W=-\infty$, or with $P_t=M$ for some $t$, that is, $R_{t+1}=0$.
+
+\begin{lemma}[Existence over the closure]\label{lem:exist}
+$W$ has a maximizer over $\cK$, and the maximum is finite.
+\end{lemma}
+\begin{proof}
+On $\cK$, $\phi c_t\le P_{t-1}\le M$ for $t\ge1$, so $\cK$ lies in the box $[c_-,c_+]\times[0,M/\phi]^{\mathbb N}$, which is compact in the product topology by Tychonoff's theorem. On the box each $P_t$ is continuous, since the terms beyond the $N$-th contribute at most $M\beta^N/(1-\beta)$, uniformly; and $c_0\mapsto A_0/c_0+\phi c_0$ is continuous because $c_0\ge c_->0$. So $\cK$ is a closed subset of the box, hence compact. On $\cK$, $x_t\in[\chi,x^*]$, so each term $\beta^t[f(c_t)+\chi\log x_t]$ is continuous with values in $[-\infty,\infty)$ and is at most $\beta^tK$, with $K:=K_f+\chi\log x^*$. The functions $\sum_{t\le T}\beta^t[f(c_t)+\chi\log x_t]+\sum_{t>T}\beta^tK$ are upper semicontinuous and nonincreasing in $T$ with limit $W$, so $W$ is upper semicontinuous. An upper semicontinuous function on a nonempty compact set attains its maximum, and the maximum is finite because $W$ is finite at the path of Lemma~\ref{lem:feas}.
+\end{proof}
+
+\begin{lemma}[Every maximizer over the closure]\label{lem:struct}
+Let $c$ be a maximizer of $W$ over $\cK$. Then $c_t>0$ for all $t$; $(c_t)_{t\ge1}$ is strictly decreasing; $P_t(c)<M$ for all $t\ge1$; and there is a constant $\mu$ such that \eqref{eq:formula} holds for all $t\ge1$, with $x_s=x_s(c)$.
+\end{lemma}
+\begin{proof}
+$W(c)$ is finite, so every $c_t>0$. For $t\ge1$ put $S_t:=\sum_{s<t}1/x_s$ and $g_t:=(1+\chi)/c_t-\phi-\chi\phi S_t$; these are finite since $x_s\ge\chi$.
+
+\emph{Two-date exchanges.} Let $1\le t<t'$ and move $c_t$ by $\varepsilon$ and $c_{t'}$ by $-\varepsilon\beta^{t-t'}$. Then $P_s$ is unchanged for $s<t$ and for $s\ge t'$, and for $t\le s<t'$ it changes by $-\phi\beta^{t-s-1}\varepsilon$. In particular $P_0$ and $c_0$ are unchanged, and the path stays in $\cK$ for small $\varepsilon>0$; it stays in $\cK$ for small $\varepsilon<0$ as well if $P_s<M$ for all $s\in[t,t')$. Only finitely many terms of $W$ change, and smoothly. Since $x_s$ changes by $\phi\beta^{t-s}\varepsilon$ for $t\le s<t'$, the derivative of $W$ at $\varepsilon=0$ is
+\[
+ \beta^t\Bigl[\frac{1+\chi}{c_t}-\phi\Bigr]-\beta^t\Bigl[\frac{1+\chi}{c_{t'}}-\phi\Bigr]+\sum_{s=t}^{t'-1}\beta^s\,\frac{\chi}{x_s}\,\phi\beta^{t-s}
+ =\beta^t\,(g_t-g_{t'}).
+\]
+At a maximizer this is $\le0$, and it is $=0$ if $P_s<M$ on $[t,t')$. So $g$ is nondecreasing on $t\ge1$.
+
+\emph{Strict decrease and $P_t<M$.} $S_t$ is strictly increasing, so $(1+\chi)/c_t=g_t+\phi+\chi\phi S_t$ is strictly increasing and $c_t$ is strictly decreasing on $t\ge1$. Suppose $P_u=M$ for some $u\ge1$. Then $P_{u-1}=\phi c_u+\beta P_u\le M$ gives $\phi c_u\le(1-\beta)M=\kappa$, and $M=P_u=\phi\sum_{k\ge1}\beta^{k-1}c_{u+k}<\phi c_{u+1}/(1-\beta)$ gives $\phi c_{u+1}>\kappa$. So $c_{u+1}>c_u$, a contradiction.
+
+\emph{The formula.} Hence $g_t=g_{t'}$ for all $1\le t<t'$. With $\mu:=g_1/\phi$, the definition of $g_t$ is \eqref{eq:formula}.
+\end{proof}
+
+\subsection{No maximizer on the boundary}
+
+\begin{lemma}[Attainment]\label{lem:bdry}
+No maximizer of $W$ over $\cK$ has $P_0=M$. Hence every maximizer over $\cK$ lies in $\cC$.
+\end{lemma}
+\begin{proof}
+Let $c$ be a maximizer over $\cK$ with $P_0(c)=M$, that is, $x_0=\chi$. By (b), $A_0/c_0+\phi c_0=H-\beta M=\kappa$, which requires $2\sqrt{\phi A_0}\le\kappa$. We show in each case that $\cK$ contains a path with larger $W$.
+
+\emph{Case 1: $2\sqrt{\phi A_0}=\kappa$.} Then $c_0=\bar c:=\sqrt{A_0/\phi}=\kappa/(2\phi)$. For small $\varepsilon>0$ raise $c_0$ to $\bar c+\varepsilon$; then $A_0/c_0+\phi c_0=\kappa+\phi\varepsilon^2/(\bar c+\varepsilon)$, and (b) is restored by lowering $c_1$ by $\varepsilon^2/(\beta(\bar c+\varepsilon))$, which lowers $P_0$ and leaves $P_t$, $t\ge1$, unchanged. The new path is in $\cK$. The term $\chi\log x_0$ rises, and $W$ changes by at least $f'(\bar c)\varepsilon+O(\varepsilon^2)$, with $f'(\bar c)=(1+\chi)/\bar c-\phi>0$ because $\bar c<(1+\chi)/\phi$.
+
+\emph{Case 2: $2\sqrt{\phi A_0}<\kappa$ and $c_0$ is the smaller root $c_0^-$ of $A_0/c+\phi c=\kappa$.} Replace $c_0$ by the larger root $c_0^+$. Constraint (b) and all $P_t$ are unchanged, and $f(c_0^+)>f(c_0^-)$ because $\phi c_0^+=\kappa-A_0/c_0^+<\kappa<1+\chi$.
+
+\emph{Case 3: $2\sqrt{\phi A_0}<\kappa$ and $c_0=c_0^+$.} For small $\delta_1\ge0$ lower $c_1$ by $\delta_1$, keep $c_t$ for $t\ge2$, and let $c_0(\delta_1)$ be the larger root of $A_0/c_0+\phi c_0=\kappa+\beta\phi\delta_1$. This path is in $\cK$: $P_0=M-\phi\delta_1$, $P_t$ is unchanged for $t\ge1$, and (b) holds. Since $\phi-A_0/c_0^2>0$ at the larger root, $c_0(\delta_1)$ is smooth with $c_0'(0)=\beta\phi/(\phi-A_0/c_0^2)$. Three terms of $W$ move, and at $\delta_1=0$
+\[
+ \frac{dW}{d\delta_1}=f'(c_0)\,c_0'(0)+\frac{\chi}{x_0}\,\beta\phi-\beta f'(c_1)
+ =\beta\phi\,Q+\beta\phi-\beta\Bigl[\frac{1+\chi}{c_1}-\phi\Bigr],
+ \qquad Q:=\frac{(1+\chi)/c_0-\phi}{\phi-A_0/c_0^2},
+\]
+using $x_0=\chi$. At the root, $A_0=\kappa c_0-\phi c_0^2$, so $\phi c_0^2-A_0=c_0(2\phi c_0-\kappa)$ and $Q=(1+\chi-y)/(2y-\kappa)$ with $y:=\phi c_0\in(\kappa/2,\kappa)$. By Lemma~\ref{lem:struct} and $S_1=1/x_0=1/\chi$, $(1+\chi)/c_1=\phi(2+\mu)$ with $2+\mu>0$. Therefore $dW/d\delta_1=\beta\phi\,(Q-\mu)$. \emph{Bound on $Q$.} $dQ/dy=(\kappa-2(1+\chi))/(2y-\kappa)^2<0$, and $y<\kappa$, so $Q>(1+\chi-\kappa)/\kappa=(1+\chi)/\kappa-1$. \emph{Bound on $\mu$.} Since $(c_t)_{t\ge1}$ is strictly decreasing, $M=P_0<\phi c_1/(1-\beta)$, so $\phi c_1>\kappa$, that is, $(1+\chi)/(2+\mu)>\kappa$ and $\mu<(1+\chi)/\kappa-2$. Hence $Q-\mu>1$ and $dW/d\delta_1>\beta\phi>0$: $W$ is strictly larger at nearby paths of $\cK$. This is a derivative along one explicit curve; no envelope argument is used.
+
+In all three cases $c$ is not a maximizer, a contradiction. For the last statement, a maximizer over $\cK$ has $c_t>0$ and $P_t<M$ for $t\ge1$ by Lemma~\ref{lem:struct}, $P_0<M$ by the first statement, and $W>-\infty$; so it lies in $\cC$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:main}}
+
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+(a) is Lemmas~\ref{lem:red} and~\ref{lem:feas}. (b) By Lemmas~\ref{lem:exist} and~\ref{lem:bdry}, $W$ has a maximizer over $\cK$ and it lies in $\cC\subseteq\cK$; so it maximizes $W$ over $\cC$, and by Lemma~\ref{lem:red} the corresponding equilibrium is a Ramsey optimum. Moreover $\sup_{\cC}W=\max_{\cK}W$, so the consumption sequence of every Ramsey optimum is a maximizer over $\cK$, and Lemma~\ref{lem:struct} applies to it.
+
+(c) The formula is Lemma~\ref{lem:struct}; $D_1=(1+\chi)/(\phi c_1)>0$. For the bounds, put $D_t:=1+\mu+\chi S_t$. Since $\chi<x_s\le x^*$ for $s\ge1$, $S_t-S_1\in[(t-1)/x^*,(t-1)/\chi]$, so
+\[
+ \min\{D_1,\chi/x^*\}\,t\ \le\ D_1+\frac{\chi(t-1)}{x^*}\ \le\ D_t\ \le\ D_1+(t-1)\ \le\ \max\{D_1,1\}\,t,
+\]
+where $\chi/x^*<1$. Inserting this in $c_t=(1+\chi)/(\phi D_t)$ gives \eqref{eq:bounds}. Since $(1+\chi)/(\phi D_1)=c_1\le P_0/\phi<M/\phi<L$, the upper bound also gives $c_t\le L/t$ for all $t\ge1$, with $L$ as in (d).
+
+(d) By \eqref{eq:bounds}, $c_t\to0$, so $P_t\le\phi\sup_{s>t}c_s/(1-\beta)\to0$ and $x_t\to x^*$. Then $S_t/t\to1/x^*$ and $D_t/t\to\chi/x^*$, so $t\,c_t\to(1+\chi)x^*/(\phi\chi)=L$. By \eqref{eq:eq}, $w_t=1-\tau_t=\phi c_t$, $a_t=x_tc_t$ and $n_t=c_t+G$, which gives the next three limits. Also $c_{t+1}/c_t=D_t/D_{t+1}\to1$ because $D_{t+1}-D_t=\chi/x_t\le1$ and $D_t\to\infty$. Finally, by \eqref{eq:eq}, $R_{t+1}\to(x^*-\chi)/(\beta x^*)=M/(\chi+\beta M)=\kappa/((1-\beta)\chi+\beta\kappa)=(1+\chi-\phi G)/(\chi+\beta(1-\phi G))$, which is the expression for $1+r^{im}$ on p.~37 of \cite{acrs}.
+\end{proof}
+
+\section{A numerical illustration}\label{sec:num}
+
+The program \texttt{immiseration\_check.py} computes a path of the form \eqref{eq:formula} for two parameter sets with $\phi=1$ and $A_0=1$: set~A, $\beta=0.9$, $\chi=1$, $G=0.5$ ($L=29$, $1+r^{im}=1.03448$); and set~B, $\beta=0.96$, $\chi=0.05$, $G=0.2$ ($L=429.45$, $1+r^{im}=1.03912$). For each $x_0$ on a grid of 201 values it finds by bisection the constant $\mu$ for which the path generated by \eqref{eq:formula} and \eqref{eq:R} keeps $x_t$ in $(\chi,x^*]$, and it keeps the $x_0$ with the largest $W$ (an interior grid point in both sets). The path at that $x_0$ is then recomputed with 202 and 118 decimal digits, because \eqref{eq:R} multiplies errors by $1/\beta$ each period.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{r@{\qquad}ccc@{\qquad}ccc}
+\toprule
+ & \multicolumn{3}{c}{Set A\qquad\mbox{}} & \multicolumn{3}{c}{Set B}\\
+$t$ & $t\,c_t/L$ & $c_{t+1}/c_t$ & $1+r_{t+1}$ & $t\,c_t/L$ & $c_{t+1}/c_t$ & $1+r_{t+1}$\\
+\midrule
+1 & 0.0850 & 0.78904 & 0.68663 & 0.0025 & 0.96717 & 0.97336\\
+10 & 0.3171 & 0.94891 & 0.93090 & 0.0203 & 0.98665 & 1.01098\\
+100 & 0.6896 & 0.99226 & 1.01653 & 0.1243 & 0.99700 & 1.03238\\
+300 & 0.8317 & 0.99709 & 1.02758 & 0.2510 & 0.99859 & 1.03590\\
+1000 & 0.9258 & 0.99906 & 1.03222 & 0.4556 & 0.99941 & 1.03776\\
+3000 & 0.9681 & 0.99968 & 1.03370 & 0.6579 & 0.99975 & 1.03855\\
+\midrule
+limit & 1 & 1 & 1.03448 & 1 & 1 & 1.03912\\
+\bottomrule
+\end{tabular}
+\caption{Computed paths at the best grid value of $x_0$. Source: \texttt{code/outputs/immiseration\_check.txt}.}\label{tab:num}
+\end{table}
+
+Table~\ref{tab:num} shows the limits of part (d). The ratio $c_{t+1}/c_t$ tends to 1, so there is no decay factor below 1, and $1+r_{t+1}$ approaches $1+r^{im}$. The ratio $t\,c_t/L$ rises slowly; in set~B, where $\beta$ is close to 1 and $\chi$ is small, it is still $0.66$ at $t=3000$. Along both paths the household budget, the Euler equation and the government budget hold to the working precision, and each of 32 two-date exchanges of the kind used in Lemma~\ref{lem:struct} lowers $W$. This is an illustration without error bounds. It does not show that the grid value of $x_0$ is the optimum; the limits of part (d) hold along every path of the form \eqref{eq:formula} that stays in $\cC$.
+
+\section{Limits, and what is already in the paper}\label{sec:limits}
+
+\emph{What is theirs.} The model, the steady-state condition (52), the rate $r^{im}$ and the conclusion that the optimal labor tax approaches 1 as $\delta$ falls to $\beta$ are in Section~8.2 of \cite{acrs}. This note adds existence, the rate and the derivation, for $\delta=\beta$ and $\nu=0$ only.
+
+\emph{One example only.} The result is about the representative BU household. It says nothing about the heterogeneous-agent economy of Sections~2 to~4 of \cite{acrs}, and we make no claim about the rate of immiseration there.
+
+\emph{Proposition~6 of \cite{acrs} is not contradicted.} That proposition is stated for the heterogeneous-agent model with log-separable preferences and for a Ramsey plan with three properties, the first of which is that $w_t/\gamma^t$ has a positive limit for some $\gamma\in[\delta,1)$. The authors describe it as a necessary condition that holds if the economy ``tends to immiseration at an exponential rate'' \cite[p.~21]{acrs}. In the BU example at $\delta=\beta$ we have $w_t/\gamma^t\to\infty$ for every $\gamma<1$, so this property holds at no optimum of the example. The proposition is conditional and concerns a different model.
+
+\emph{Preferences and discounting.} We treat $\nu=0$, log utility of consumption and of wealth, and $\delta=\beta$ only. For $\nu>0$, Auclert et al.~\cite{acrs} state (Appendix~G.1) that their steady-state conclusion is unchanged; we have not derived the rate in that case. We do not treat $\delta>\beta$, where they report a well-defined Ramsey steady state.
+
+\emph{The date-0 return and the conventions.} Existence is shown for given $r_0$ and $a_{-1}$; we do not treat a planner who also chooses $r_0$. Parts (c) and (d) hold at every optimum for every fixed $A_0$. The conditions $r_t>-1$ and finite household utility are ours. The range $\kappa>0$ is wider than the range $\phi G<1$ of \cite{acrs}, and the reading of $r^{im}$ as the highest feasible steady-state interest rate is theirs, for $\phi G<1$.
+
+\emph{No uniqueness.} We do not show that the Ramsey optimum is unique. For fixed $c_0$ the problem in $(c_t)_{t\ge1}$ is strictly concave on a convex set, so two optima would differ in $c_0$.
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of AI systems, Claude (Anthropic) and Astra 6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Proposition~\ref{prop:main} and Lemmas~\ref{lem:red} to~\ref{lem:bdry} are proved in the text; the proofs contain no computer-assisted step. Every step was checked again in separate AI-assisted checks: two of the whole derivation, two of Lemma~\ref{lem:bdry} alone, and one more of the whole derivation when this note was written. The first of these found an algebra slip in Case~3 of Lemma~\ref{lem:bdry} (a factor $c_0$ too many in $Q$), which was corrected. The identities used in the proofs (budgets, Euler equation, \eqref{eq:R}, the derivatives in Lemmas~\ref{lem:struct} and~\ref{lem:bdry}, the bound on $Q$) were also confirmed numerically with 40-digit arithmetic at six parameter sets. Quoted from \cite{acrs} and not derived here: their condition (52), their statements about steady states and about $\nu>0$, and their Proposition~6. The descriptions of \cite{cw} and \cite{lgr} rest on our reading of these two texts.
+
+\textbf{Limits:} See Section~\ref{sec:limits}. Equation and page numbers of \cite{acrs} refer to the draft of September 2024. The checks share the limits of AI-assisted checking, and the results have not yet been peer reviewed.
+
+{\sloppy\textbf{Programs and saved outputs:} The program \texttt{immiseration\_check.py} (Python~3, standard library, about one minute) is in the folder \texttt{code} that accompanies this note, with its saved output in \texttt{code/outputs}. It computes the paths of Section~\ref{sec:num} and checks the equilibrium conditions and the two-date exchanges along them. The 40-digit program mentioned above needs a library outside the standard library and is not included.\par}
+
+\begin{thebibliography}{9}\small
+\bibitem{acrs} Auclert, A., M. Cai, M. Rognlie, and L. Straub (2024). Optimal Long-Run Fiscal Policy with Heterogeneous Agents. Working paper, draft of September 2024.
+\bibitem{cw} Chien, Y., and Y. Wen (2024). The Ramsey Steady-State Conundrum in Heterogeneous-Agent Economies. \emph{Journal of Economic Theory} 220, 105873. \href{https://doi.org/10.1016/j.jet.2024.105873}{doi:10.1016/j.jet.2024.105873}.
+\bibitem{lgr} Le Grand, F., and X. Ragot (2023). Should We Increase or Decrease Public Debt? Optimal Fiscal Policy with Heterogeneous Agents. Working paper, HAL halshs-03922359, version of 4 January 2023.
+\end{thebibliography}
+\end{document}
