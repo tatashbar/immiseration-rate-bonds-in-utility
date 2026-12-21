@@ -57,4 +57,8 @@ The views expressed are those of the author and do not necessarily represent the
 
 Note, saved output and text: CC BY 4.0. Program: MIT License. See `LICENSE`.
 
+## How to cite
+
+Atashbar, T. (2026). *Immiseration at Rate 1/t in a Bonds-in-Utility Economy. A derivation for the example of Auclert, Cai, Rognlie and Straub.* Version 1.0, 11 December 2026. https://github.com/tatashbar/immiseration-rate-bonds-in-utility.
+
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
